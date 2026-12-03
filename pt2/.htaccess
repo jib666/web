@@ -1,0 +1,12 @@
+RewriteEngine On
+RewriteBase /users/a219191/pt2/
+
+# Never rewrite index.php itself
+RewriteRule ^index\.php$ - [L]
+
+# If the request is not pointing to a real file or folder
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirect everything to index.php and pass it as "url" parameter
+RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
